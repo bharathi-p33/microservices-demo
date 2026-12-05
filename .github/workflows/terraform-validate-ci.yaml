@@ -12,26 +12,36 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: terraform-validate-ci
+
+name: Terraform Validate CI
+
 on:
   push:
     branches:
       - main
     paths:
-      - 'terraform/**'
+      - 'terraform-aws/**'
       - '.github/workflows/terraform-validate-ci.yaml'
+
   pull_request:
     paths:
-      - 'terraform/**'
+      - 'terraform-aws/**'
       - '.github/workflows/terraform-validate-ci.yaml'
+
 jobs:
   terraform-validate-ci:
     runs-on: ubuntu-24.04
+
     steps:
-      - uses: actions/checkout@v7
-      - uses: hashicorp/setup-terraform@v4
-      - name: terraform init & validate
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Terraform init and validate
         run: |
-          cd terraform/
+          cd terraform-aws
           terraform init -backend=false
           terraform validate
+
